@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reza Moghimi, Ph.D. | Senior Lecturer of Business Analytics, Cornell</title>
+<meta name="description" content="Reza Moghimi, Senior Lecturer of Business Analytics at Cornell's Dyson School. Courses in spreadsheet modeling, databases, Excel VBA and Python.">
+<style>
+  :root{
+    --bg:#ebebe9;
+    --card:#ffffff;
+    --ink:#3a3a33;
+    --ink-soft:#6b6b62;
+    --sage:#c9d6b0;
+    --sage-deep:#7f9466;
+    --sage-tint:#eef2e6;
+    --line:#dcdcd6;
+    --radius:18px;
+    --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,"Times New Roman",serif;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,"Helvetica Neue",Arial,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;scroll-padding-top:96px}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  img{max-width:100%;display:block}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+
+  /* Nav */
+  header{position:sticky;top:0;z-index:50;padding:14px 12px;background:linear-gradient(var(--bg) 70%,rgba(235,235,233,0))}
+  nav{max-width:720px;margin:0 auto;background:rgba(255,255,255,.85);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-radius:14px;padding:8px 10px 8px 18px;display:flex;align-items:center;gap:10px;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+  .brand{font-family:var(--serif);font-weight:600;font-size:1.15rem;text-decoration:none;white-space:nowrap;display:flex;align-items:center;gap:8px}
+  .brand .bars{display:inline-flex;gap:2px;align-items:flex-end;height:16px}
+  .brand .bars i{display:block;width:2px;background:var(--ink);border-radius:1px}
+  .links{display:flex;gap:2px;margin-left:auto;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .links::-webkit-scrollbar{display:none}
+  .links a{text-decoration:none;font-size:.9rem;color:var(--ink-soft);padding:7px 11px;border-radius:9px;white-space:nowrap;transition:background .2s,color .2s}
+  .links a:hover,.links a.active{background:var(--sage-tint);color:var(--ink)}
+
+  /* Hero */
+  .hero{display:grid;grid-template-columns:1.05fr 1fr;gap:40px;align-items:center;padding:36px 0 56px}
+  .photo{background:linear-gradient(160deg,#e4e9ee,#d7dde3);border-radius:var(--radius);overflow:hidden;aspect-ratio:4/5;position:relative}
+  .photo img{width:100%;height:100%;object-fit:cover;object-position:55% 25%}
+  .photo .placeholder{position:absolute;inset:0;display:none;align-items:center;justify-content:center;font-family:var(--serif);font-size:4.5rem;color:var(--sage-deep);background:var(--sage-tint)}
+  .photo.missing img{display:none}
+  .photo.missing .placeholder{display:flex}
+  .eyebrow{font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft);margin:0 0 10px}
+  h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.15;margin:0}
+  h1{font-size:clamp(2.3rem,6vw,3.4rem)}
+  .title{font-size:1.15rem;margin:14px 0 4px}
+  .org{color:var(--ink-soft);margin:0 0 26px}
+  .stars{display:flex;align-items:center;gap:8px;color:var(--ink-soft);font-size:.9rem;margin-bottom:22px}
+  .stars b{color:var(--sage-deep);font-weight:600}
+  .btns{display:flex;flex-wrap:wrap;gap:10px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;padding:13px 26px;border-radius:999px;text-decoration:none;font-size:.95rem;transition:filter .2s,background .2s}
+  .btn.primary{background:var(--sage);color:var(--ink)}
+  .btn.primary:hover{filter:brightness(.95)}
+  .btn.ghost{background:var(--card);color:var(--ink)}
+  .btn.ghost:hover{background:var(--sage-tint)}
+
+  /* Sections */
+  section{padding:44px 0}
+  .sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:22px;border-bottom:1px solid var(--line);padding-bottom:14px}
+  h2{font-size:clamp(1.7rem,4vw,2.2rem)}
+  .sec-head span{font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft)}
+  .card{background:var(--card);border-radius:var(--radius);padding:26px}
+  .about p{font-size:1.08rem;margin:0;max-width:70ch}
+  .about p+p{margin-top:12px}
+
+  .stack{display:grid;gap:14px}
+  .exp{display:grid;grid-template-columns:1fr auto;gap:4px 20px}
+  .exp h3{font-size:1.3rem}
+  .exp .role{color:var(--ink-soft);grid-column:1}
+  .exp .dates{grid-row:1;grid-column:2;font-size:.85rem;color:var(--ink-soft);white-space:nowrap;align-self:center}
+  .exp ul{grid-column:1/-1;margin:12px 0 0;padding-left:20px}
+  .exp li{margin:4px 0}
+  .timeline{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+  .timeline span{background:var(--sage-tint);border-radius:999px;padding:5px 12px;font-size:.82rem}
+
+  .courses{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
+  .course .code{display:inline-block;font-size:.75rem;letter-spacing:.08em;background:var(--sage);border-radius:999px;padding:4px 11px;margin-bottom:12px}
+  .course h3{font-size:1.2rem;margin-bottom:8px}
+  .course p{margin:0;color:var(--ink-soft);font-size:.95rem}
+  .course .where{margin-top:14px;font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--sage-deep)}
+
+  .edu{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .edu h3{font-size:1.25rem}
+  .edu p{margin:6px 0 0;color:var(--ink-soft)}
+  .edu .yr{font-size:.85rem;margin-top:14px;color:var(--ink)}
+
+  .tags{display:flex;flex-wrap:wrap;gap:10px}
+  .tags span{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:9px 16px;font-size:.92rem}
+
+  .contact{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .contact a{text-decoration:none;display:block}
+  .contact a:hover{box-shadow:0 0 0 2px var(--sage)}
+  .contact small{display:block;font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:6px}
+  .contact .val{font-family:var(--serif);font-size:1.3rem;word-break:break-word}
+
+  footer{text-align:center;font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft);padding:40px 20px 50px}
+
+  @media (max-width:760px){
+    html{scroll-padding-top:84px}
+    nav{padding:6px 6px 6px 14px}
+    .brand .name-long{display:none}
+    .hero{grid-template-columns:1fr;gap:26px;padding-top:16px}
+    .photo{aspect-ratio:1/1;max-width:420px;width:100%;margin:0 auto}
+    .edu,.contact{grid-template-columns:1fr}
+    .exp{grid-template-columns:1fr}
+    .exp .dates{grid-row:auto;grid-column:1}
+    .card{padding:22px}
+    section{padding:34px 0}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav aria-label="Main">
+    <a class="brand" href="#top" aria-label="Back to top">
+      <span class="bars" aria-hidden="true"><i style="height:7px"></i><i style="height:12px"></i><i style="height:16px"></i><i style="height:10px"></i></span>
+      <span>R. Moghimi</span>
+    </a>
+    <div class="links">
+      <a href="#about">About</a>
+      <a href="#courses">Courses</a>
+      <a href="#experience">Experience</a>
+      <a href="#education">Education</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </nav>
+</header>
+
+<main class="wrap" id="top">
+
+  <div class="hero">
+    <div class="photo" id="photo">
+      <img src="profile.jpg" alt="Portrait of Reza Moghimi" width="600" height="750" onerror="document.getElementById('photo').classList.add('missing')">
+      <div class="placeholder" aria-hidden="true">RM</div>
+    </div>
+    <div>
+      <p class="eyebrow">Cornell University · Dyson School</p>
+      <h1>Reza Moghimi, Ph.D.</h1>
+      <p class="title">Senior Lecturer of Business Analytics</p>
+      <p class="org">Charles H. Dyson School of Applied Economics and Management, SC Johnson College of Business</p>
+      <div class="stars"><b>Top 50</b> Undergraduate Business Professors · Poets&nbsp;&amp;&nbsp;Quants 2025</div>
+      <div class="btns">
+        <a class="btn primary" href="#courses">View my courses</a>
+        <a class="btn ghost" href="resume.pdf" target="_blank" rel="noopener">Download CV</a>
+      </div>
+    </div>
+  </div>
+
+  <section id="about">
+    <div class="sec-head"><h2>About</h2><span>01</span></div>
+    <div class="card about">
+      <p>I'm a Senior Lecturer of Business Analytics at Cornell's Dyson School, where I've taught since 2018. My courses cover spreadsheet modeling, database management, and Excel VBA and Python programming for data analysis and business modeling.</p>
+      <p>I hold a Ph.D. in Industrial Engineering from New Mexico State University. My teaching has been recognized with the SUNY Chancellor's Award for Excellence in Teaching and the SC Johnson College Dean's Distinguished Award for Teaching Innovation.</p>
+    </div>
+  </section>
+
+  <section id="courses">
+    <div class="sec-head"><h2>Courses</h2><span>02</span></div>
+    <div class="courses">
+      <article class="card course">
+        <span class="code">AEM 2010 / 2011</span>
+        <h3>Spreadsheet Modeling for Management and Economics</h3>
+        <p>Applied decision-making, analytical skills, and problem-solving using spreadsheets.</p>
+        <div class="where">Cornell University</div>
+      </article>
+      <article class="card course">
+        <span class="code">AEM 2820</span>
+        <h3>Introduction to Database Management Systems</h3>
+        <p>Principles of relational database management systems and their business application, using MySQL.</p>
+        <div class="where">Cornell University</div>
+      </article>
+      <article class="card course">
+        <span class="code">AEM 2830</span>
+        <h3>Excel VBA Programming for Data Analysis and Business Modeling</h3>
+        <p>An introduction to programming in VBA and adding new functionality to Excel workbooks.</p>
+        <div class="where">Cornell University</div>
+      </article>
+      <article class="card course">
+        <span class="code">AEM 2840 / 5840</span>
+        <h3>Python Programming for Data Analysis and Business Modeling</h3>
+        <p>An introduction to programming in Python: data collection, processing, and analysis.</p>
+        <div class="where">Cornell University</div>
+      </article>
+      <article class="card course">
+        <span class="code">NBA 6430</span>
+        <h3>Managerial Spreadsheet Modeling</h3>
+        <p>Spreadsheet-based decision-making with advanced Excel tools for data management, analysis, and visualization.</p>
+        <div class="where">Cornell University</div>
+      </article>
+      <article class="card course">
+        <span class="code">Online</span>
+        <h3>Excel VBA Analytics</h3>
+        <p>Automating processes with macros and Excel VBA, applying logic for efficient task processing, and enhancing the Excel user experience.</p>
+        <div class="where">eCornell</div>
+      </article>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="sec-head"><h2>Experience</h2><span>03</span></div>
+    <div class="stack">
+      <article class="card exp">
+        <h3>Cornell University</h3>
+        <div class="dates">Jan 2018 – present</div>
+        <div class="role">Senior Lecturer, Dyson School of Applied Economics and Management</div>
+        <div class="timeline">
+          <span>Senior Lecturer · Jul 2026 – present</span>
+          <span>Associate Teaching Professor · Jan 2024 – Jul 2026</span>
+          <span>Lecturer · Jan 2018 – Dec 2023</span>
+        </div>
+        <ul>
+          <li>Teaches undergraduate and graduate courses in spreadsheet modeling, databases, Excel VBA, and Python for business analytics.</li>
+          <li>Inaugural winner of the SC Johnson College Dean's Distinguished Award for Teaching Innovation (2023), with $50,000 for course development.</li>
+        </ul>
+      </article>
+      <article class="card exp">
+        <h3>Clemson University</h3>
+        <div class="dates">Summer 2018</div>
+        <div class="role">Lecturer, Industrial Engineering Department</div>
+        <ul>
+          <li>Taught IE 4910/6910: Topics in Business Analytics (online).</li>
+          <li>Taught IE 3840: Engineering Economic Analysis (online).</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section id="education">
+    <div class="sec-head"><h2>Education</h2><span>04</span></div>
+    <div class="edu">
+      <div class="card">
+        <h3>Ph.D., Industrial Engineering</h3>
+        <p>New Mexico State University, Las Cruces, NM</p>
+        <div class="yr">2017</div>
+      </div>
+      <div class="card">
+        <h3>M.S., Industrial Engineering</h3>
+        <p>New Mexico State University, Las Cruces, NM</p>
+        <div class="yr">2013</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="sec-head"><h2>Skills</h2><span>05</span></div>
+    <div class="tags">
+      <span>Business Analytics</span>
+      <span>Spreadsheet Modeling</span>
+      <span>Microsoft Excel</span>
+      <span>Excel VBA</span>
+      <span>Python</span>
+      <span>MySQL</span>
+      <span>Relational Databases</span>
+      <span>Data Visualization</span>
+      <span>Operations Research</span>
+      <span>Engineering Economic Analysis</span>
+      <span>Natural Language Processing</span>
+      <span>Data Mining</span>
+      <span>Financial Data Analysis</span>
+      <span>Generative AI in Course Design</span>
+      <span>Curriculum Development</span>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="sec-head"><h2>Contact</h2><span>06</span></div>
+    <div class="contact">
+      <a class="card" href="mailto:am2393@cornell.edu">
+        <small>Email</small>
+        <span class="val">am2393@cornell.edu</span>
+      </a>
+      <a class="card" href="https://www.linkedin.com/in/moghimi" target="_blank" rel="noopener">
+        <small>LinkedIn</small>
+        <span class="val">linkedin.com/in/moghimi</span>
+      </a>
+    </div>
+  </section>
+
+</main>
+
+<footer>© <span id="yr">2026</span> Reza Moghimi · 310C Warren Hall, Ithaca, NY</footer>
+
+<script>
+  document.getElementById('yr').textContent = new Date().getFullYear();
+  // Highlight the nav link of the section currently under the nav
+  const links = [...document.querySelectorAll('.links a')];
+  const secs = links.map(a => document.querySelector(a.getAttribute('href')));
+  let current = null;
+  function update(){
+    let i = -1;
+    secs.forEach((s, k) => { if (s.getBoundingClientRect().top <= 140) i = k; });
+    if (innerHeight + scrollY >= document.body.scrollHeight - 4) i = secs.length - 1;
+    const a = links[i] || null;
+    if (a === current) return;
+    links.forEach(l => l.classList.remove('active'));
+    current = a;
+    if (a) {
+      a.classList.add('active');
+      const box = a.parentElement;  // keep active tab visible in the scrollable phone nav
+      if (a.offsetLeft < box.scrollLeft || a.offsetLeft + a.offsetWidth > box.scrollLeft + box.clientWidth)
+        box.scrollLeft = a.offsetLeft - 8;
+    }
+  }
+  addEventListener('scroll', update, {passive:true});
+  update();
+</script>
+</body>
+</html>
